@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.zoenetic.properchickens.mixin",
+  "compatibilityLevel": "${java}",
+  "client": [${client_mixins}],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
+

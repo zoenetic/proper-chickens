@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "${id}",
+  "version": "${version}",
+  "name": "${name}",
+  "description": "Those are ducks; these are chickens.",
+  "authors": ["zoenetic"],
+  "license": "MIT",
+  "environment": "client",
+  "mixins": ["properchickens.mixins.json"],
+  "depends": {
+    "fabricloader": ">=${loader}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft}"
+  }
+}
