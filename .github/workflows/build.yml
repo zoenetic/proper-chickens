@@ -23,7 +23,7 @@ jobs:
 
       - run: ./gradlew buildAll
 
-      - uses: actions/uploadf-artifact@v7
+      - uses: actions/upload-artifact@v7
         with:
           name: proper-chickens-${{ github.sha }}
           path: versions/*/build/libs/*.jar
