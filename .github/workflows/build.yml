@@ -23,8 +23,10 @@ jobs:
 
       - run: ./gradlew buildAll
 
+      - run: mkdir -p dist && cp versions/*/build/libs/*.jar dist/
+
       - uses: actions/upload-artifact@v7
         with:
           name: proper-chickens-${{ github.sha }}
-          path: versions/*/build/libs/*.jar
+          path: dist/*.jar
           if-no-files-found: error
