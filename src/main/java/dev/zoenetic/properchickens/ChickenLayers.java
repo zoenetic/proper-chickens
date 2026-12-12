@@ -35,11 +35,11 @@ public final class ChickenLayers {
                 .texOffs(0, 9).addBox(-3.0F, -4.0F, -3.0F, 6.0F, 8.0F, 6.0F),
                 PartPose.offsetAndRotation(0.0F, 17.0F, 0.0F, (float) (Math.PI / 2), 0.0F, 0.0F));
         root.addOrReplaceChild("left_wing", CubeListBuilder.create()
-                .texOffs(24, 13).addBox(-0.5F, -2.0F, -3.0F, 1.0F, 4.0F, 6.0F),
-                PartPose.offset(3.5F, 17.0F, 0.0F));
+                        .texOffs(24, 13).addBox(-0.5F, -1.0F, -3.0F, 1.0F, 4.0F, 6.0F),
+                PartPose.offset(3.5F, 16.0F, 0.0F));
         root.addOrReplaceChild("right_wing", CubeListBuilder.create()
-                .texOffs(24, 13).addBox(-0.5F, -2.0F, -3.0F, 1.0F, 4.0F, 6.0F),
-                PartPose.offset(-3.5F, 17.0F, 0.0F));
+                        .texOffs(24, 13).addBox(-0.5F, -1.0F, -3.0F, 1.0F, 4.0F, 6.0F),
+                PartPose.offset(-3.5F, 16.0F, 0.0F));
         root.addOrReplaceChild("left_leg", CubeListBuilder.create()
                 .texOffs(26, 0).addBox(-1.0F, 0.0F, -3.0F, 3.0F, 5.0F, 3.0F),
                 PartPose.offset(1.0F, 19.0F, 1.0F));
@@ -66,11 +66,11 @@ public final class ChickenLayers {
                 .texOffs(0, 9).addBox(-3.0F, -4.0F, -3.0F, 6.0F, 8.0F, 6.0F),
                 PartPose.offsetAndRotation(0.0F, 17.0F, 0.0F, (float) (Math.PI / 2), 0.0F, 0.0F));
         root.addOrReplaceChild("left_wing", CubeListBuilder.create()
-                .texOffs(24, 13).addBox(-0.5F, -2.0F, -3.0F, 1.0F, 4.0F, 6.0F),
-                PartPose.offset(3.5F, 17.0F, 0.0F));
+                        .texOffs(24, 13).addBox(-0.5F, -1.0F, -3.0F, 1.0F, 4.0F, 6.0F),
+                PartPose.offset(3.5F, 16.0F, 0.0F));
         root.addOrReplaceChild("right_wing", CubeListBuilder.create()
-                .texOffs(24, 13).addBox(-0.5F, -2.0F, -3.0F, 1.0F, 4.0F, 6.0F),
-                PartPose.offset(-3.5F, 17.0F, 0.0F));
+                        .texOffs(24, 13).addBox(-0.5F, -1.0F, -3.0F, 1.0F, 4.0F, 6.0F),
+                PartPose.offset(-3.5F, 16.0F, 0.0F));
         root.addOrReplaceChild("left_leg", CubeListBuilder.create()
                 .texOffs(26, 0).addBox(-1.0F, 0.0F, -3.0F, 3.0F, 5.0F, 3.0F),
                 PartPose.offset(1.0F, 19.0F, 1.0F));
