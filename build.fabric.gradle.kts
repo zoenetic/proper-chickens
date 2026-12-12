@@ -73,6 +73,7 @@ publishMods {
     modrinth {
         projectId = sc.properties["publish.modrinth"]
         accessToken = providers.environmentVariable("MODRINTH_TOKEN")
+        environment = CLIENT_ONLY
         minecraftVersions.addAll(sc.properties.rawOrNull("mod", "mc_releases")?.asList().orEmpty().map { it.toString() })
         requires("fabric-api")
     }

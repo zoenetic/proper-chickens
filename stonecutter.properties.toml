@@ -5,7 +5,7 @@ mod.version = "0.1.0"
 publish.modrinth = "iWDzVtaW"
 
 deps.fabric_loader = "0.20.1"
-loomx.loom_version = "1.19-SNAPSHOT"
+loomx.loom_version = "1.20.1"
 
 ["1.20.1"]
 mod.client_mixins = '"ChickenModelMixin"'
@@ -25,11 +25,11 @@ mod.mc_releases = ["1.21", "1.21.1"]
 
 [fabric."1.21.1"]
 mod.mc_compat = ">=1.21 <=1.21.1"
-deps.fabric_api = "0.116.17+1.21.1"
+deps.fabric_api = "0.116.19+1.21.1"
 
 [neoforge."1.21.1"]
 mod.mc_compat = "[1.21, 1.21.1]"
-deps.neo_loader = "21.1.265"
+deps.neo_loader = "21.1.268"
 
 ["26.4"]
 mod.client_mixins = '"ChickenModelMixin", "ColdChickenModelMixin"'
@@ -37,8 +37,8 @@ mod.mc_releases = ["26.4"]
 
 [fabric."26.4"]
 mod.mc_compat = "~26.4"
-deps.fabric_api = "0.169.2+26.4"
+deps.fabric_api = "0.169.3+26.4"
 
 [neoforge."26.4"]
 mod.mc_compat = "[26.4, 26.5]"
-deps.neo_loader = "26.4.0.0-beta"
+deps.neo_loader = "26.4.0.21-beta"

@@ -1,7 +1,7 @@
 import dev.kikugie.stonecutter.controller.task.StonecutterTaskMutexService
 
 plugins {
-    id("net.neoforged.moddev.legacyforge") version "2.0.148"
+    id("net.neoforged.moddev.legacyforge") version "2.0.150"
     id("me.modmuss50.mod-publish-plugin") version "2.2.1"
 }
 
@@ -91,6 +91,7 @@ publishMods {
     modrinth {
         projectId = sc.properties["publish.modrinth"]
         accessToken = providers.environmentVariable("MODRINTH_TOKEN")
+        environment = CLIENT_ONLY
         minecraftVersions.addAll(sc.properties.rawOrNull("mod", "mc_releases")?.asList().orEmpty().map { it.toString() })
     }
 }
