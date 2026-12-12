@@ -37,3 +37,5 @@ jobs:
           CHANGELOG: ${{ github.event.release.body }}
 
       - run: gh release upload "$GITHUB_REF_NAME" versions/*/build/libs/*.jar
+        env:
+          GH_TOKEN: ${{ github.token }}
