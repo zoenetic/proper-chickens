@@ -1,6 +1,6 @@
 import org.gradle.kotlin.dsl.register
 
-stonecutter active "26.4-neoforge"
+stonecutter active "26.4-fabric"
 
 stonecutter parameters {
     val (version, loader) = current.project.split('-', limit = 2)
@@ -30,4 +30,9 @@ for (node in stonecutter.versions) {
 tasks.register("buildAll") {
     group = "build"
     dependsOn(stonecutter.versions.map { ":${it.project}:build" })
+}
+
+tasks.register("publishAll") {
+    group = "publishing"
+    dependsOn(stonecutter.versions.map { ":${it.project}:publishMods" })
 }

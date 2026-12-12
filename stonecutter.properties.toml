@@ -2,11 +2,14 @@ mod.id = "properchickens"
 mod.name = "Proper Chickens"
 mod.version = "0.1.0"
 
+publish.modrinth = "iWDzVtaW"
+
 deps.fabric_loader = "0.20.1"
 loomx.loom_version = "1.19-SNAPSHOT"
 
 ["1.20.1"]
 mod.client_mixins = '"ChickenModelMixin"'
+mod.mc_releases = ["1.20", "1.20.1"]
 
 [fabric."1.20.1"]
 mod.mc_compat = ">=1.20 <=1.20.1"
@@ -18,6 +21,7 @@ deps.forge = "47.4.29"
 
 ["1.21.1"]
 mod.client_mixins = '"ChickenModelMixin"'
+mod.mc_releases = ["1.21", "1.21.1"]
 
 [fabric."1.21.1"]
 mod.mc_compat = ">=1.21 <=1.21.1"
@@ -29,6 +33,7 @@ deps.neo_loader = "21.1.265"
 
 ["26.4"]
 mod.client_mixins = '"ChickenModelMixin", "ColdChickenModelMixin"'
+mod.mc_releases = ["26.4"]
 
 [fabric."26.4"]
 mod.mc_compat = "~26.4"

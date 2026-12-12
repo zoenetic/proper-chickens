@@ -1,5 +1,6 @@
 plugins {
     id("dev.kikugie.loom-back-compat")
+    id("me.modmuss50.mod-publish-plugin") version "2.2.1"
 }
 
 version = "${sc.properties["mod.version"]}+${sc.current.version}"
@@ -57,5 +58,22 @@ tasks {
 
     withType<Jar> {
         from("../../LICENSE")
+    }
+}
+
+publishMods {
+    file = loomx.modJar.flatMap { it.archiveFile }
+    version = "${project.version}-fabric"
+    displayName = "${sc.properties["mod.name"]} ${sc.properties["mod.version"]} for Fabric ${sc.current.version}"
+    changelog = providers.environmentVariable("CHANGELOG").orElse("")
+    type = if ("-" in sc.properties["mod.version"]) BETA else STABLE
+    modLoaders.add("fabric")
+    dryRun = providers.environmentVariable("MODRINTH_TOKEN").map { false }.orElse(true)
+
+    modrinth {
+        projectId = sc.properties["publish.modrinth"]
+        accessToken = providers.environmentVariable("MODRINTH_TOKEN")
+        minecraftVersions.addAll(sc.properties.rawOrNull("mod", "mc_releases")?.asList().orEmpty().map { it.toString() })
+        requires("fabric-api")
     }
 }

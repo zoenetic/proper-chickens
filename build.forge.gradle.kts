@@ -2,6 +2,7 @@ import dev.kikugie.stonecutter.controller.task.StonecutterTaskMutexService
 
 plugins {
     id("net.neoforged.moddev.legacyforge") version "2.0.148"
+    id("me.modmuss50.mod-publish-plugin") version "2.2.1"
 }
 
 version = "${sc.properties["mod.version"]}+${sc.current.version}"
@@ -75,5 +76,21 @@ tasks {
 
     jar {
         manifest.attributes("MixinConfigs" to "${sc.properties["mod.id"]}.mixins.json")
+    }
+}
+
+publishMods {
+    file = tasks.named<Jar>("reobfJar").flatMap { it.archiveFile }
+    version = "${project.version}-forge"
+    displayName = "${sc.properties["mod.name"]} ${sc.properties["mod.version"]} for Forge ${sc.current.version}"
+    changelog = providers.environmentVariable("CHANGELOG").orElse("")
+    type = if ("-" in sc.properties["mod.version"]) BETA else STABLE
+    modLoaders.add("forge")
+    dryRun = providers.environmentVariable("MODRINTH_TOKEN").map { false }.orElse(true)
+
+    modrinth {
+        projectId = sc.properties["publish.modrinth"]
+        accessToken = providers.environmentVariable("MODRINTH_TOKEN")
+        minecraftVersions.addAll(sc.properties.rawOrNull("mod", "mc_releases")?.asList().orEmpty().map { it.toString() })
     }
 }
