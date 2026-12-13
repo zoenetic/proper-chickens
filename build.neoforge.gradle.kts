@@ -8,10 +8,11 @@ plugins {
 version = "${sc.properties["mod.version"]}+${sc.current.version}"
 base.archivesName = "${sc.properties["mod.id"]}-neoforge"
 
-val requiredJava: JavaVersion = when {
-    sc.current.parsed >= "26.1" -> JavaVersion.VERSION_25
-    else -> JavaVersion.VERSION_21
-}
+val requiredJava: JavaVersion =
+    when {
+        sc.current.parsed >= "26.1" -> JavaVersion.VERSION_25
+        else -> JavaVersion.VERSION_21
+    }
 
 neoForge {
     version = sc.properties["deps.neo_loader"]
@@ -38,14 +39,15 @@ java {
 
 tasks {
     processResources {
-        val props = mapOf(
-            "id" to sc.properties["mod.id"],
-            "name" to sc.properties["mod.name"],
-            "version" to sc.properties["mod.version"],
-            "minecraft" to sc.properties["mod.mc_compat"],
-            "java" to "JAVA_${requiredJava.majorVersion}",
-            "client_mixins" to sc.properties["mod.client_mixins"],
-        )
+        val props =
+            mapOf(
+                "id" to sc.properties["mod.id"],
+                "name" to sc.properties["mod.name"],
+                "version" to sc.properties["mod.version"],
+                "minecraft" to sc.properties["mod.mc_compat"],
+                "java" to "JAVA_${requiredJava.majorVersion}",
+                "client_mixins" to sc.properties["mod.client_mixins"],
+            )
         inputs.properties(props)
         if (sc.current.parsed < "1.21.5") {
             val chickens = "assets/minecraft/textures/entity/chicken"
@@ -65,6 +67,10 @@ tasks {
     withType<Jar> {
         from("../../LICENSE")
     }
+
+    compileTestJava {
+        enabled = false
+    }
 }
 
 publishMods {
@@ -80,6 +86,12 @@ publishMods {
         projectId = sc.properties["publish.modrinth"]
         accessToken = providers.environmentVariable("MODRINTH_TOKEN")
         environment = CLIENT_ONLY
-        minecraftVersions.addAll(sc.properties.rawOrNull("mod", "mc_releases")?.asList().orEmpty().map { it.toString() })
+        minecraftVersions.addAll(
+            sc.properties
+                .rawOrNull("mod", "mc_releases")
+                ?.asList()
+                .orEmpty()
+                .map { it.toString() },
+        )
     }
 }

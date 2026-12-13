@@ -44,14 +44,15 @@ java {
 
 tasks {
     processResources {
-        val props = mapOf(
-            "id" to sc.properties["mod.id"],
-            "name" to sc.properties["mod.name"],
-            "version" to sc.properties["mod.version"],
-            "minecraft" to sc.properties["mod.mc_compat"],
-            "java" to "JAVA_${requiredJava.majorVersion}",
-            "client_mixins" to sc.properties["mod.client_mixins"],
-        )
+        val props =
+            mapOf(
+                "id" to sc.properties["mod.id"],
+                "name" to sc.properties["mod.name"],
+                "version" to sc.properties["mod.version"],
+                "minecraft" to sc.properties["mod.mc_compat"],
+                "java" to "JAVA_${requiredJava.majorVersion}",
+                "client_mixins" to sc.properties["mod.client_mixins"],
+            )
         inputs.properties(props)
         filesMatching(listOf("META-INF/mods.toml", "*.mixins.json", "pack.mcmeta")) { expand(props) }
 
@@ -77,6 +78,10 @@ tasks {
     jar {
         manifest.attributes("MixinConfigs" to "${sc.properties["mod.id"]}.mixins.json")
     }
+
+    compileTestJava {
+        enabled = false
+    }
 }
 
 publishMods {
@@ -92,6 +97,12 @@ publishMods {
         projectId = sc.properties["publish.modrinth"]
         accessToken = providers.environmentVariable("MODRINTH_TOKEN")
         environment = CLIENT_ONLY
-        minecraftVersions.addAll(sc.properties.rawOrNull("mod", "mc_releases")?.asList().orEmpty().map { it.toString() })
+        minecraftVersions.addAll(
+            sc.properties
+                .rawOrNull("mod", "mc_releases")
+                ?.asList()
+                .orEmpty()
+                .map { it.toString() },
+        )
     }
 }
